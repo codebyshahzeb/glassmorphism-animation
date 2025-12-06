@@ -1,0 +1,64 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    background-image: url(orange\ 5.jpg);
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+.wrapper{
+    width: 200px;
+    height: 200px;
+    position: relative;
+}
+.wrapper::after{
+    content: "";
+    width: 200px;
+    height: 200px;
+    border-radius: 20px;
+    z-index: -1;
+    background: linear-gradient(45deg,#c31432,#240b36);
+    position: absolute;
+    inset: 0;
+     
+
+}
+.container{
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255,0.4);
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255,0.8);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+.wrapper:hover::after{
+   animation-name: rotate;
+    animation-duration: 3s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    transform-origin: bottom right;
+}
+@keyframes rotate {
+    0%{
+        transform: translatey(220px);
+
+    }
+    30%{
+        transform: translatey(-220px);
+    }
+    60%{
+        transform: translatex(220px);
+    }
+    100%{
+        transform: translateX(-220px);
+    }
+    
+}
